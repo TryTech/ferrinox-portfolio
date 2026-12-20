@@ -1,0 +1,153 @@
+{
+  "generatedAt": "2026-12-20",
+  "note": "Logos oficiais dos clientes da Ferrinox. Nenhum cliente ficou sem logo (logo null). Variantes '*_branco' são versões brancas oficiais publicadas pelas próprias marcas, para uso sobre grafite #141211. kalter.png é derivada: a marca só publica a versão branca, então os pixels brancos foram recoloridos para grafite #141211 (ponto vermelho mantido) para uso sobre papel claro.",
+  "recommendedBackground": "Claro #F3F1EC com as logos em cor original (todas legíveis). Sobre grafite #141211 em cor original, BRF (texto), Minerva ('minerva'), Marfrig, JBS, Argus (texto), Itambé e TBJ ficam escuros demais; usar monocromático branco, exceto Seara (manter cor original, pois o branco apaga o nome).",
+  "clients": [
+    {
+      "name": "BRF",
+      "file": "brf.svg",
+      "format": "svg",
+      "cities": [
+        "Rio Verde/GO",
+        "Buriti Alegre/GO",
+        "Jataí/GO",
+        "Mineiros/GO",
+        "Lucas do Rio Verde/MT",
+        "Uberlândia/MG",
+        "Arroio do Meio/RS",
+        "Nova Santa Rita/RS",
+        "Concórdia/SC",
+        "Vitória de Santo Antão/PE",
+        "Campinas/SP",
+        "Jundiaí/SP",
+        "Embu das Artes/SP",
+        "Duque de Caxias/RJ"
+      ],
+      "source": "Wikimedia Commons – File:BRF Global.svg (logo atual da BRF, vetor)",
+      "fileOnDark": "brf.svg",
+      "renderNote": "Cor original sobre #F3F1EC. Sobre #141211 o texto 'brf' (quase preto) some: usar monocromático branco (filter: brightness(0) invert(1)); a esfera mantém as facetas."
+    },
+    {
+      "name": "Minerva Foods",
+      "file": "minerva.svg",
+      "format": "svg",
+      "cities": [
+        "Palmeiras de Goiás/GO"
+      ],
+      "source": "Wikimedia Commons – File:Logo da Minerva Foods.svg (logo atual)",
+      "renderNote": "Cor original sobre #F3F1EC. Sobre #141211 a palavra 'minerva' (azul-escuro) perde contraste: usar monocromático branco."
+    },
+    {
+      "name": "Marfrig",
+      "file": "marfrig.svg",
+      "format": "svg",
+      "cities": [
+        "Promissão/SP"
+      ],
+      "source": "Wikimedia Commons – File:Logotipo da Marfrig.svg",
+      "renderNote": "Cor original sobre #F3F1EC. Sobre #141211 o azul-marinho escurece: usar monocromático branco."
+    },
+    {
+      "name": "JBS",
+      "file": "jbs.svg",
+      "format": "svg",
+      "cities": [
+        "Confresa/MT",
+        "Juara/MT"
+      ],
+      "source": "Wikimedia Commons – File:Logotipo da JBS (2023).svg (mesma marca do portfólio PDF)",
+      "renderNote": "Cor original sobre #F3F1EC. Sobre #141211 o azul-escuro perde contraste: usar monocromático branco."
+    },
+    {
+      "name": "Seara",
+      "file": "seara.svg",
+      "format": "svg",
+      "cities": [
+        "Uberaba/MG",
+        "Nuporanga/SP"
+      ],
+      "source": "Wikimedia Commons – File:Seara Alimentos logo (2024).svg",
+      "renderNote": "Funciona bem em cor original tanto sobre #F3F1EC quanto sobre #141211. NÃO aplicar monocromático branco: o nome branco se funde com o oval e vira uma mancha."
+    },
+    {
+      "name": "Kalter Refrigeração",
+      "file": "kalter.png",
+      "format": "png",
+      "cities": [
+        "Uberlândia/MG",
+        "Rio Verde/GO",
+        "Lucas do Rio Verde/MT"
+      ],
+      "source": "Site oficial kalter.com.br – Marca-Kalter-Branca-Completa.png (1000x350, transparente). kalter.png = versão grafite derivada; kalter_branco.png = original branco oficial recortado (882x202)",
+      "fileOnDark": "kalter_branco.png",
+      "renderNote": "A marca só publica a versão branca. Sobre #141211 usar kalter_branco.png (oficial). Sobre #F3F1EC usar kalter.png (derivada em grafite)."
+    },
+    {
+      "name": "Argus",
+      "fullName": "Argus Produtos e Sistemas Contra Incêndio",
+      "file": "argus.svg",
+      "format": "svg",
+      "cities": [
+        "Conceição do Mato Dentro/MG",
+        "Catalão/GO"
+      ],
+      "source": "Site oficial argus-engenharia.com.br – arg-logo-cor.svg; versão inversa oficial arg-logo-inv.svg salva como argus_branco.svg",
+      "fileOnDark": "argus_branco.svg",
+      "renderNote": "Cor original sobre #F3F1EC. Sobre #141211 usar argus_branco.svg (texto branco oficial, símbolo vermelho mantido)."
+    },
+    {
+      "name": "Itambé",
+      "file": "itambe.svg",
+      "format": "svg",
+      "cities": [
+        "Goiânia/GO"
+      ],
+      "source": "Wikimedia Commons – File:Itambé.svg (logotipo da Itambé Laticínios, vetor azul #004990)",
+      "renderNote": "Cor original sobre #F3F1EC. Sobre #141211 o azul-escuro perde contraste: usar monocromático branco."
+    },
+    {
+      "name": "Mebrafe",
+      "file": "mebrafe.png",
+      "format": "png",
+      "cities": [
+        "Brasília/DF",
+        "Nova Mutum/MT",
+        "Lucas do Rio Verde/MT"
+      ],
+      "source": "Site oficial mebrafe.com.br – images/logo.png (795x200, RGBA transparente)",
+      "renderNote": "Cor original funciona sobre #F3F1EC e razoavelmente sobre #141211; monocromático branco também fica bom sobre grafite. O subtítulo é pequeno."
+    },
+    {
+      "name": "Lactalis",
+      "fullName": "Lactalis do Brasil",
+      "file": "lactalis.png",
+      "format": "png",
+      "cities": [
+        "Araras/SP"
+      ],
+      "source": "Site oficial lactalis.com.br – logo.svg do tema (contém PNG embutido 2534x1414, extraído e recortado para 2200x1012 transparente) – 'LACTALIS BRASIL'",
+      "renderNote": "Cor original funciona sobre #F3F1EC e sobre #141211 (azul médio); monocromático branco também fica bom."
+    },
+    {
+      "name": "Güntner",
+      "file": "guntner.png",
+      "format": "png",
+      "cities": [
+        "Rio Verde/GO"
+      ],
+      "source": "Site oficial guntner.com – imagem institucional Güntner_logo_seo.png (500x500, fundo branco removido para transparência, recortado 500x426)",
+      "renderNote": "Cor original funciona sobre #F3F1EC e sobre #141211; monocromático branco também fica bom. (O SVG inline do cabeçalho do site tem o nome em branco, inadequado para fundo claro.)"
+    },
+    {
+      "name": "TBJ Engenharia",
+      "file": "tbj.png",
+      "format": "png",
+      "cities": [
+        "Rio Verde/GO"
+      ],
+      "source": "Site oficial tbjengenharia.com – logo_horizontal.png (498x121, RGBA); versão branca oficial logo_horizontal_w.png salva como tbj_branco.png",
+      "fileOnDark": "tbj_branco.png",
+      "renderNote": "Empresa fundada em Blumenau/SC, atua em montagem mecânica industrial e tem BRF e JBS entre clientes; compatível com a TBJ do Opsbase (matriz). Cor original sobre #F3F1EC; sobre #141211 usar tbj_branco.png."
+    }
+  ]
+}

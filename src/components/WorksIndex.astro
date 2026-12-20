@@ -1,0 +1,203 @@
+---
+import { disciplines, works } from "../data/works";
+
+interface Props {
+	headingId?: string;
+	showTitle?: boolean;
+}
+
+const { headingId = "obras", showTitle = true } = Astro.props;
+const initial = works[0];
+---
+
+<section class="section" id={headingId}>
+	<div class="fx-wrap">
+		<div class="section-head">
+			<span>04 / Obras</span>
+			<span>Índice técnico de obras</span>
+			<span>08 registros verificados</span>
+		</div>
+		{showTitle && <h2 class="fx-display section-title">Obras executadas</h2>}
+		<div class="filters" role="tablist" aria-label="Filtrar por disciplina">
+			{
+				disciplines.map((item, index) => (
+					<button
+						class:list={["filter-btn", { "is-active": index === 0 }]}
+						type="button"
+						data-filter={item.id}
+						aria-pressed={index === 0 ? "true" : "false"}
+					>
+						{item.label}
+					</button>
+				))
+			}
+		</div>
+		<div class="works-layout">
+			<table class="works-table">
+				<thead>
+					<tr>
+						<th>Nº</th>
+						<th>Obra</th>
+						<th>Cliente / local</th>
+						<th>Prazo</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						works.map((work, index) => (
+							<tr
+								class:list={[{ "is-active": index === 0 }]}
+								data-discipline={work.discipline}
+								data-id={work.id}
+								tabindex="0"
+							>
+								<td class="num">{work.id}</td>
+								<td class="title">{work.title}</td>
+								<td class="meta">
+									{work.client}
+									<br />
+									{work.location}
+								</td>
+								<td class="meta">{work.duration}</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+			<aside class="work-preview" aria-live="polite">
+				<div class="fx-photo">
+					<img
+						id="work-preview-image"
+						src={initial.photo}
+						alt={initial.photoAlt}
+						width="800"
+						height="1000"
+					/>
+				</div>
+				<div class="fx-caption">
+					<span id="work-preview-caption-left">{initial.captionLeft}</span>
+					<span id="work-preview-caption-right">{initial.captionRight}</span>
+				</div>
+				<p class="work-summary" id="work-preview-summary">{initial.summary}</p>
+			</aside>
+		</div>
+	</div>
+</section>
+
+<script>
+	const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>(".works-table tbody tr"));
+	const filters = Array.from(document.querySelectorAll<HTMLButtonElement>(".filter-btn"));
+	const image = document.querySelector<HTMLImageElement>("#work-preview-image");
+	const captionLeft = document.querySelector("#work-preview-caption-left");
+	const captionRight = document.querySelector("#work-preview-caption-right");
+	const summary = document.querySelector("#work-preview-summary");
+
+	const catalog = {
+		"01": {
+			photo: "/images/condensador_a.jpg",
+			alt: "Içamento de condensador evaporativo durante instalação em planta industrial",
+			left: "OBRA 01 · CONDENSADOR DE REFRIGERAÇÃO",
+			right: "BRF · RIO VERDE/GO",
+			summary:
+				"Instalação de condensador, interligação das tubulações e isolamento térmico das mesmas; plataforma de acesso ao condensador.",
+		},
+		"02": {
+			photo: "/images/itambe.jpg",
+			alt: "Câmara de secagem com isolamento e plataformas de acesso na planta Itambé em Goiânia",
+			left: "OBRA 02 · CÂMARA DE SECAGEM",
+			right: "ITAMBÉ · GOIÂNIA/GO",
+			summary:
+				"Remoção do isolamento térmico anterior; fabricação e instalação de 288 m² de isolamento térmico na câmara de secagem, com lã de rocha e revestimento de inox polido.",
+		},
+		"03": {
+			photo: "/images/ri_reservatorio.jpg",
+			alt: "Reservatório de amônia e tubulações do túnel TRV na Minerva Foods em Palmeiras de Goiás",
+			left: "OBRA 03 · RESERVATÓRIO DE AMÔNIA · TÚNEL TRV",
+			right: "MINERVA FOODS · PALMEIRAS DE GOIÁS/GO",
+			summary:
+				"Instalação de RI reservatório de amônia e tubulações de alimentação do túnel TRV com isolamento térmico; separador de líquido; compressor de amônia da sala de máquinas e sucção de amônia do TRV.",
+		},
+		"04": {
+			photo: "/images/bomba.jpg",
+			alt: "Montagem de bomba de água de utilidades em casa de máquinas industrial",
+			left: "OBRA 04 · BOMBA DE ÁGUA DE UTILIDADES",
+			right: "BRF · MINEIROS/GO",
+			summary:
+				"Instalação de bomba de água de rede de utilidades, com alinhamento, interligação e entrega operacional.",
+		},
+		"05": {
+			photo: "/images/minerva_cond_a.jpg",
+			alt: "Equipe Ferrinox em plataforma de acesso durante montagem de tubulações e guarda-corpos",
+			left: "OBRA 05 · REGISTRO DE CAMPO · ACESSO E TUBULAÇÃO",
+			right: "MARFRIG · PROMISSÃO/SP",
+			summary:
+				"Fabricação e instalação de passarelas, adequação de escadas em conformidade com a NR-18 e instalação mecânica de utilidades.",
+		},
+		"06": {
+			photo: "/images/morris_a.jpg",
+			alt: "Equipamento de processo com tubulações isoladas em sala de máquinas industrial",
+			left: "OBRA 06 · REGISTRO DE CAMPO · SALA DE MÁQUINAS",
+			right: "KALTER REFRIGERAÇÃO",
+			summary:
+				"Adequações de frio para projeto de refrigeração e utilidades, com montagem mecânica em plantas atendidas pela Kalter.",
+		},
+		"07": {
+			photo: "/images/isolamento_b.jpg",
+			alt: "Tubulações industriais com isolamento térmico em alumínio e instrumentação",
+			left: "OBRA 07 · REGISTRO DE CAMPO · ISOLAMENTO TÉRMICO",
+			right: "MEBRAFE",
+			summary:
+				"Montagem mecânica de túnel de congelamento, aditivo de túnel e isolamento térmico de equipamentos.",
+		},
+		"08": {
+			photo: "/images/solda_tig.jpg",
+			alt: "Cordão de solda TIG em tubulação de aço inoxidável",
+			left: "OBRA 08 · SOLDA TIG · ADEQUAÇÃO NR-13",
+			right: "SEARA · UBERABA/MG",
+			summary:
+				"Adequação NR-13 de tubulações e conexões de vapor, com corte, solda e recomposição da linha.",
+		},
+	} as const;
+
+	function activate(row: HTMLTableRowElement) {
+		rows.forEach((item) => item.classList.toggle("is-active", item === row));
+		const id = row.dataset.id as keyof typeof catalog;
+		const data = catalog[id];
+		if (!data || !image || !captionLeft || !captionRight || !summary) return;
+		image.src = data.photo;
+		image.alt = data.alt;
+		captionLeft.textContent = data.left;
+		captionRight.textContent = data.right;
+		summary.textContent = data.summary;
+	}
+
+	rows.forEach((row) => {
+		row.addEventListener("mouseenter", () => activate(row));
+		row.addEventListener("focus", () => activate(row));
+		row.addEventListener("click", () => activate(row));
+		row.addEventListener("keydown", (event) => {
+			if (event.key === "Enter" || event.key === " ") {
+				event.preventDefault();
+				activate(row);
+			}
+		});
+	});
+
+	filters.forEach((button) => {
+		button.addEventListener("click", () => {
+			const filter = button.dataset.filter;
+			filters.forEach((item) => {
+				const active = item === button;
+				item.classList.toggle("is-active", active);
+				item.setAttribute("aria-pressed", String(active));
+			});
+			let firstVisible: HTMLTableRowElement | undefined;
+			rows.forEach((row) => {
+				const show = filter === "todas" || row.dataset.discipline === filter;
+				row.classList.toggle("is-hidden", !show);
+				if (show && !firstVisible) firstVisible = row;
+			});
+			if (firstVisible) activate(firstVisible);
+		});
+	});
+</script>

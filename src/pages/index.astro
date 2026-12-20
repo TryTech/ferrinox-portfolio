@@ -1,50 +1,229 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import WorksIndex from "../components/WorksIndex.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { credentials, methodology, specialties, states } from "../data/site";
+import { clients } from "../data/clients";
+import { featuredWork } from "../data/works";
+import {
+	CONTACT_ADDRESS,
+	CONTACT_EMAIL,
+	CONTACT_PHONE,
+	CONTACT_PHONE_HREF,
+	SITE_DESCRIPTION,
+	SITE_TITLE,
+} from "../consts";
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="hero">
+		<div class="hero-photo">
+			<img
+				src="/images/condensador_a.jpg"
+				alt="Içamento de condensador evaporativo em planta industrial"
+				width="690"
+				height="782"
+			/>
+		</div>
+		<div class="hero-scrim"></div>
+		<div class="hero-inner">
+			<p class="hero-kicker">Fabricação · Montagem · Manutenção industrial</p>
+			<h1 class="fx-display">Montagem industrial para grandes plantas.</h1>
+			<p class="hero-lead">
+				Tubulações, refrigeração por amônia, isolamento térmico e estruturas de
+				acesso executados por equipe própria, com engenheiro responsável e solda
+				TIG.
 			</p>
+			<div class="hero-actions">
+				<a class="fx-btn fx-btn-primary" href="#contato">
+					Solicitar orçamento <span class="fx-arrow" aria-hidden="true">→</span>
+				</a>
+				<a class="fx-btn fx-btn-inverse" href="/obras">
+					Ver obras executadas <span class="fx-arrow" aria-hidden="true">→</span>
+				</a>
+			</div>
+			<div class="hero-caption">
+				<span>Instalação de condensador de refrigeração</span>
+				<span>BRF · Rio Verde/GO</span>
+				<span>Içamento e interligação</span>
+			</div>
+		</div>
+	</section>
+
+	<section class="credentials" aria-label="Credenciais">
+		{
+			credentials.map((item) => (
+				<div class="credential">
+					<strong>{item.value}</strong>
+					<span>{item.label}</span>
+				</div>
+			))
+		}
+	</section>
+
+	<section class="split" id="especialidades">
+		<div class="split-photo">
+			<img
+				src="/images/itambe.jpg"
+				alt="Câmara de secagem com plataformas de acesso e tubulações industriais"
+				width="1148"
+				height="854"
+			/>
+		</div>
+		<div class="split-copy">
+			<div class="section-kicker">
+				<span>01 / Especialidades</span>
+				<span>06 frentes de serviço</span>
+			</div>
+			<h2 class="fx-display">Do tubo à estrutura de acesso.</h2>
 			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
+				Montagem e manutenção de equipamentos industriais, com equipe de
+				soldadores, encanadores, caldeireiros, funileiros e mecânicos.
 			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
+			<ol class="spec-list">
+				{
+					specialties.map((item) => (
+						<li>
+							<span class="num">{item.num}</span>
+							<span class="name">{item.title}</span>
+							<span class="norm">{item.norm}</span>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<section class="split">
+		<div class="split-copy">
+			<div class="section-kicker">
+				<span>02 / Obra em destaque</span>
+				<span>Obra 03 · Refrigeração · Amônia</span>
+			</div>
+			<h2 class="fx-display">
+				Reservatório, separador e compressor de amônia – Túnel TRV
+			</h2>
+			<p>{featuredWork.summary}</p>
+			<div class="stamp">
+				<div>
+					<small>Cliente</small>
+					<strong>Minerva Foods</strong>
+				</div>
+				<div>
+					<small>Local</small>
+					<strong>Palmeiras de Goiás/GO</strong>
+				</div>
+				<div>
+					<small>Prazo</small>
+					<strong>4 meses</strong>
+				</div>
+				<div>
+					<small>Equipe</small>
+					<strong>14 colaboradores</strong>
+				</div>
+			</div>
+			<a class="fx-link" href="/obras">Ver índice completo de obras</a>
+		</div>
+		<div class="split-photo">
+			<img
+				src="/images/ri_reservatorio.jpg"
+				alt={featuredWork.photoAlt}
+				width="1244"
+				height="1048"
+			/>
+		</div>
+	</section>
+
+	<WorksIndex />
+
+	<section class="presence" id="clientes">
+		<div class="fx-wrap">
+			<div class="section-head">
+				<span>05 / Presença</span>
+				<span>Estados e clientes atendidos</span>
+				<span>09 estados</span>
+			</div>
+			<h2 class="fx-display section-title">Onde a Ferrinox já montou.</h2>
+			<div class="states" aria-label="Estados atendidos">
+				{states.map((uf) => <span>{uf}</span>)}
+			</div>
 			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
+				Atuação nacional a partir de Rio Verde/GO, com obras em plantas de
+				alimentos, laticínios, refrigeração e utilidades industriais.
 			</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="fx-wrap">
+			<div class="section-head">
+				<span>06 / Carteira</span>
+				<span>Clientes com logos oficiais</span>
+				<span>12 marcas</span>
+			</div>
+			<div class="logo-grid">
+				{
+					clients.map((client) => (
+						<article class="logo-cell">
+							<span class="idx">{client.index}</span>
+							<img src={client.file} alt={client.name} />
+							<span class="cities">{client.citiesLabel}</span>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="metodologia">
+		<div class="fx-wrap">
+			<div class="section-head">
+				<span>07 / Método</span>
+				<span>Metodologia de campo</span>
+				<span>04 etapas</span>
+			</div>
+			<div class="method-grid">
+				{
+					methodology.map((step) => (
+						<article class="method-step">
+							<div class="num">{step.num}</div>
+							<h3>{step.title}</h3>
+							<p>{step.text}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="contact-split" id="contato">
+		<div class="contact-copy">
+			<div class="section-kicker">
+				<span>08 / Contato comercial</span>
+				<span>Orçamento B2B</span>
+			</div>
+			<h2 class="fx-display">Converse com a engenharia.</h2>
 			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
+				Envie o memorial técnico ou descreva o serviço. Analisamos o escopo e,
+				quando necessário, fazemos visita em campo antes da proposta.
 			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+			<dl class="contact-meta">
+				<div>
+					<dt>E-mail</dt>
+					<dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd>
+				</div>
+				<div>
+					<dt>Telefone</dt>
+					<dd><a href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</a></dd>
+				</div>
+				<div>
+					<dt>Endereço</dt>
+					<dd>{CONTACT_ADDRESS}</dd>
+				</div>
+			</dl>
+		</div>
+		<div class="contact-form-wrap">
+			<ContactForm />
+		</div>
+	</section>
+</BaseLayout>

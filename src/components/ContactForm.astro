@@ -1,0 +1,93 @@
+---
+import { CONTACT_EMAIL } from "../consts";
+---
+
+<form class="quote-form" id="orcamento-form">
+	<label>
+		Nome
+		<input name="nome" type="text" autocomplete="name" required />
+	</label>
+	<label>
+		Empresa
+		<input name="empresa" type="text" autocomplete="organization" required />
+	</label>
+	<label>
+		E-mail
+		<input name="email" type="email" autocomplete="email" required />
+	</label>
+	<label>
+		Telefone
+		<input name="telefone" type="tel" autocomplete="tel" />
+	</label>
+	<label>
+		Cidade / UF
+		<input name="local" type="text" />
+	</label>
+	<label>
+		Disciplina
+		<select name="disciplina">
+			<option>Montagem mecânica industrial</option>
+			<option>Tubulações e solda TIG</option>
+			<option>Isolamento térmico</option>
+			<option>Caldeiraria e estruturas metálicas</option>
+			<option>Refrigeração industrial e utilidades</option>
+			<option>Manutenção e paradas programadas</option>
+		</select>
+	</label>
+	<label>
+		Escopo da obra
+		<textarea name="escopo" required placeholder="Planta, disciplina, prazo desejado e restrições de parada."></textarea>
+	</label>
+	<div class="form-actions">
+		<button class="fx-btn fx-btn-primary" type="submit">
+			Solicitar orçamento <span class="fx-arrow" aria-hidden="true">→</span>
+		</button>
+		<button class="fx-btn fx-btn-secondary" type="button" id="copiar-brief">
+			Copiar briefing
+		</button>
+	</div>
+	<p class="form-status" id="form-status" role="status"></p>
+</form>
+
+<script define:vars={{ CONTACT_EMAIL }}>
+	const form = document.querySelector("#orcamento-form");
+	const status = document.querySelector("#form-status");
+	const copyBtn = document.querySelector("#copiar-brief");
+
+	function briefFromForm() {
+		if (!(form instanceof HTMLFormElement)) return "";
+		const data = new FormData(form);
+		return [
+			"Solicitação de orçamento — Ferrinox",
+			`Nome: ${data.get("nome") || ""}`,
+			`Empresa: ${data.get("empresa") || ""}`,
+			`E-mail: ${data.get("email") || ""}`,
+			`Telefone: ${data.get("telefone") || ""}`,
+			`Cidade/UF: ${data.get("local") || ""}`,
+			`Disciplina: ${data.get("disciplina") || ""}`,
+			`Escopo: ${data.get("escopo") || ""}`,
+		].join("\n");
+	}
+
+	form?.addEventListener("submit", (event) => {
+		event.preventDefault();
+		if (!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
+		const data = new FormData(form);
+		const subject = encodeURIComponent(
+			`Orçamento Ferrinox — ${data.get("empresa") || "planta industrial"}`,
+		);
+		const body = encodeURIComponent(briefFromForm());
+		window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+		if (status) status.textContent = "Abrindo o e-mail com o briefing preenchido.";
+	});
+
+	copyBtn?.addEventListener("click", async () => {
+		if (!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
+		try {
+			await navigator.clipboard.writeText(briefFromForm());
+			if (status) status.textContent = "Briefing copiado. Envie para ferrinox.vendas@gmail.com.";
+		} catch {
+			if (status) status.textContent = "Não foi possível copiar. Use o botão de e-mail.";
+		}
+	});
+</script>
