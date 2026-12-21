@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import WorksIndex from "../components/WorksIndex.astro";
 import ContactForm from "../components/ContactForm.astro";
-import { credentials, methodology, specialties, states } from "../data/site";
+import { credentials, methodology, portfolioPdf, specialties, states } from "../data/site";
 import { clients } from "../data/clients";
 import { featuredWork } from "../data/works";
 import {
@@ -15,37 +15,41 @@ import {
 } from "../consts";
 ---
 
-<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION} image="/images/ri_reservatorio.jpg">
 	<section class="hero">
 		<div class="hero-photo">
 			<img
-				src="/images/condensador_a.jpg"
-				alt="Içamento de condensador evaporativo em planta industrial"
-				width="690"
-				height="782"
+				src="/images/ri_reservatorio.jpg"
+				alt="Reservatório de amônia e tubulações do túnel TRV em planta industrial"
+				width="1244"
+				height="1048"
 			/>
 		</div>
 		<div class="hero-scrim"></div>
 		<div class="hero-inner">
-			<p class="hero-kicker">Fabricação · Montagem · Manutenção industrial</p>
-			<h1 class="fx-display">Montagem industrial para grandes plantas.</h1>
-			<p class="hero-lead">
-				Tubulações, refrigeração por amônia, isolamento térmico e estruturas de
-				acesso executados por equipe própria, com engenheiro responsável e solda
-				TIG.
-			</p>
-			<div class="hero-actions">
-				<a class="fx-btn fx-btn-primary" href="#contato">
-					Solicitar orçamento <span class="fx-arrow" aria-hidden="true">→</span>
-				</a>
-				<a class="fx-btn fx-btn-inverse" href="/obras">
-					Ver obras executadas <span class="fx-arrow" aria-hidden="true">→</span>
-				</a>
+			<div class="hero-copy">
+				<p class="hero-kicker">Fabricação · Montagem · Manutenção industrial</p>
+				<h1 class="fx-display">Montagem industrial no prazo da sua parada.</h1>
+				<p class="hero-lead">
+					Equipe própria mobilizada em todo o Brasil, com cumprimento de prazo na
+					janela de parada. Conformidade técnica NR-13, NR-18, NR-35 e solda TIG.
+				</p>
+				<div class="hero-actions">
+					<a class="fx-btn fx-btn-primary" href="#contato">
+						Solicitar orçamento <span class="fx-arrow" aria-hidden="true">→</span>
+					</a>
+					<a class="fx-btn fx-btn-inverse" href="/obras">
+						Ver obras executadas <span class="fx-arrow" aria-hidden="true">→</span>
+					</a>
+					<a class="fx-btn fx-btn-inverse" href={portfolioPdf} download>
+						Baixar portfólio técnico (PDF) <span class="fx-arrow" aria-hidden="true">→</span>
+					</a>
+				</div>
 			</div>
 			<div class="hero-caption">
-				<span>Instalação de condensador de refrigeração</span>
-				<span>BRF · Rio Verde/GO</span>
-				<span>Içamento e interligação</span>
+				<span>Reservatório de amônia · Túnel TRV</span>
+				<span>Minerva Foods · Palmeiras de Goiás/GO</span>
+				<span>Refrigeração industrial</span>
 			</div>
 		</div>
 	</section>
@@ -134,12 +138,12 @@ import {
 		</div>
 	</section>
 
-	<WorksIndex />
+	<WorksIndex sectionCode="03 / Obras" />
 
 	<section class="presence" id="clientes">
 		<div class="fx-wrap">
 			<div class="section-head">
-				<span>05 / Presença</span>
+				<span>04 / Presença</span>
 				<span>Estados e clientes atendidos</span>
 				<span>09 estados</span>
 			</div>
@@ -157,8 +161,8 @@ import {
 	<section class="section">
 		<div class="fx-wrap">
 			<div class="section-head">
-				<span>06 / Carteira</span>
-				<span>Clientes com logos oficiais</span>
+				<span>05 / Carteira</span>
+				<span>Indústrias atendidas</span>
 				<span>12 marcas</span>
 			</div>
 			<div class="logo-grid">
@@ -178,7 +182,7 @@ import {
 	<section class="section" id="metodologia">
 		<div class="fx-wrap">
 			<div class="section-head">
-				<span>07 / Método</span>
+				<span>06 / Método</span>
 				<span>Metodologia de campo</span>
 				<span>04 etapas</span>
 			</div>
@@ -199,13 +203,18 @@ import {
 	<section class="contact-split" id="contato">
 		<div class="contact-copy">
 			<div class="section-kicker">
-				<span>08 / Contato comercial</span>
+				<span>07 / Contato comercial</span>
 				<span>Orçamento B2B</span>
 			</div>
 			<h2 class="fx-display">Converse com a engenharia.</h2>
 			<p>
 				Envie o memorial técnico ou descreva o serviço. Analisamos o escopo e,
 				quando necessário, fazemos visita em campo antes da proposta.
+			</p>
+			<p class="contact-pdf">
+				<a class="fx-btn fx-btn-secondary" href={portfolioPdf} download>
+					Baixar portfólio técnico (PDF) <span class="fx-arrow" aria-hidden="true">→</span>
+				</a>
 			</p>
 			<dl class="contact-meta">
 				<div>

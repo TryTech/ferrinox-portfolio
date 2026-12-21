@@ -2,7 +2,11 @@
 import { CONTACT_EMAIL } from "../consts";
 ---
 
-<form class="quote-form" id="orcamento-form">
+<form class="quote-form" id="orcamento-form" novalidate>
+	<label class="hp-field" aria-hidden="true">
+		Website
+		<input name="website" type="text" tabindex="-1" autocomplete="off" />
+	</label>
 	<label>
 		Nome
 		<input name="nome" type="text" autocomplete="name" required />
@@ -49,45 +53,132 @@ import { CONTACT_EMAIL } from "../consts";
 	<p class="form-status" id="form-status" role="status"></p>
 </form>
 
+<div class="quote-confirm" id="orcamento-confirm" hidden>
+	<p class="fx-label">Briefing validado</p>
+	<h3 class="fx-display">Protocolo <span id="confirm-protocol"></span></h3>
+	<p class="confirm-time">Horário <span id="confirm-time"></span></p>
+	<p>
+		A solicitação foi conferida. Envie o briefing para
+		<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+		para a engenharia receber o escopo.
+	</p>
+	<div class="form-actions">
+		<button class="fx-btn fx-btn-primary" type="button" id="confirm-copiar">
+			Copiar briefing <span class="fx-arrow" aria-hidden="true">→</span>
+		</button>
+		<a class="fx-btn fx-btn-secondary" id="confirm-mailto" href={`mailto:${CONTACT_EMAIL}`}>
+			Abrir e-mail <span class="fx-arrow" aria-hidden="true">→</span>
+		</a>
+	</div>
+	<p class="form-status" id="confirm-status" role="status"></p>
+</div>
+
 <script define:vars={{ CONTACT_EMAIL }}>
 	const form = document.querySelector("#orcamento-form");
 	const status = document.querySelector("#form-status");
 	const copyBtn = document.querySelector("#copiar-brief");
+	const confirmBox = document.querySelector("#orcamento-confirm");
+	const confirmProtocol = document.querySelector("#confirm-protocol");
+	const confirmTime = document.querySelector("#confirm-time");
+	const confirmCopy = document.querySelector("#confirm-copiar");
+	const confirmMailto = document.querySelector("#confirm-mailto");
+	const confirmStatus = document.querySelector("#confirm-status");
 
-	function briefFromForm() {
-		if (!(form instanceof HTMLFormElement)) return "";
+	let lastBrief = "";
+
+	function payloadFromForm() {
+		if (!(form instanceof HTMLFormElement)) return null;
 		const data = new FormData(form);
-		return [
-			"Solicitação de orçamento — Ferrinox",
-			`Nome: ${data.get("nome") || ""}`,
-			`Empresa: ${data.get("empresa") || ""}`,
-			`E-mail: ${data.get("email") || ""}`,
-			`Telefone: ${data.get("telefone") || ""}`,
-			`Cidade/UF: ${data.get("local") || ""}`,
-			`Disciplina: ${data.get("disciplina") || ""}`,
-			`Escopo: ${data.get("escopo") || ""}`,
-		].join("\n");
+		return {
+			nome: String(data.get("nome") || "").trim(),
+			empresa: String(data.get("empresa") || "").trim(),
+			email: String(data.get("email") || "").trim(),
+			telefone: String(data.get("telefone") || "").trim(),
+			local: String(data.get("local") || "").trim(),
+			disciplina: String(data.get("disciplina") || "").trim(),
+			escopo: String(data.get("escopo") || "").trim(),
+			website: String(data.get("website") || "").trim(),
+		};
 	}
 
-	form?.addEventListener("submit", (event) => {
+	function briefFromPayload(payload, protocol, timestamp) {
+		return [
+			"Solicitação de orçamento — Ferrinox",
+			protocol ? `Protocolo: ${protocol}` : "",
+			timestamp ? `Horário: ${timestamp}` : "",
+			`Nome: ${payload.nome}`,
+			`Empresa: ${payload.empresa}`,
+			`E-mail: ${payload.email}`,
+			`Telefone: ${payload.telefone}`,
+			`Cidade/UF: ${payload.local}`,
+			`Disciplina: ${payload.disciplina}`,
+			`Escopo: ${payload.escopo}`,
+		]
+			.filter(Boolean)
+			.join("\n");
+	}
+
+	function mailtoHref(payload, brief) {
+		const subject = encodeURIComponent(
+			`Orçamento Ferrinox — ${payload.empresa || "planta industrial"}`,
+		);
+		return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(brief)}`;
+	}
+
+	async function copyBrief(text, target) {
+		try {
+			await navigator.clipboard.writeText(text);
+			if (target) target.textContent = "Briefing copiado. Envie para ferrinox.vendas@gmail.com.";
+		} catch {
+			if (target) target.textContent = "Não foi possível copiar. Use o botão de e-mail.";
+		}
+	}
+
+	form?.addEventListener("submit", async (event) => {
 		event.preventDefault();
 		if (!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
-		const data = new FormData(form);
-		const subject = encodeURIComponent(
-			`Orçamento Ferrinox — ${data.get("empresa") || "planta industrial"}`,
-		);
-		const body = encodeURIComponent(briefFromForm());
-		window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-		if (status) status.textContent = "Abrindo o e-mail com o briefing preenchido.";
+		const payload = payloadFromForm();
+		if (!payload) return;
+		if (status) status.textContent = "Validando briefing…";
+		try {
+			const response = await fetch("/api/orcamento", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(payload),
+			});
+			const result = await response.json();
+			if (!response.ok || !result.ok) {
+				if (status) status.textContent = result.error || "Não foi possível validar o briefing.";
+				return;
+			}
+			lastBrief = briefFromPayload(payload, result.protocol, result.timestamp);
+			if (confirmProtocol) confirmProtocol.textContent = result.protocol;
+			if (confirmTime) {
+				confirmTime.textContent = new Date(result.timestamp).toLocaleString("pt-BR");
+			}
+			if (confirmMailto instanceof HTMLAnchorElement) {
+				confirmMailto.href = mailtoHref(payload, lastBrief);
+			}
+			form.hidden = true;
+			if (confirmBox instanceof HTMLElement) confirmBox.hidden = false;
+			if (status) status.textContent = "";
+		} catch {
+			lastBrief = briefFromPayload(payload);
+			if (status) {
+				status.textContent =
+					"A validação online falhou. Copie o briefing ou abra o e-mail comercial.";
+			}
+		}
 	});
 
 	copyBtn?.addEventListener("click", async () => {
 		if (!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
-		try {
-			await navigator.clipboard.writeText(briefFromForm());
-			if (status) status.textContent = "Briefing copiado. Envie para ferrinox.vendas@gmail.com.";
-		} catch {
-			if (status) status.textContent = "Não foi possível copiar. Use o botão de e-mail.";
-		}
+		const payload = payloadFromForm();
+		if (!payload) return;
+		await copyBrief(briefFromPayload(payload), status);
+	});
+
+	confirmCopy?.addEventListener("click", async () => {
+		await copyBrief(lastBrief, confirmStatus);
 	});
 </script>

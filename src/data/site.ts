@@ -8,9 +8,11 @@ export const navItems = [
 export const credentials = [
 	{ value: "2012", label: "Fundação" },
 	{ value: "09", label: "Estados atendidos" },
-	{ value: "109+", label: "Ordens de serviço em 2026" },
-	{ value: "TIG / NR-13 / NR-35", label: "Normas e solda sanitária" },
+	{ value: "100+", label: "Obras e paradas/ano" },
+	{ value: "CREA / ART", label: "NR-13 · NR-35 · TIG" },
 ] as const;
+
+export const portfolioPdf = "/downloads/portfolio-ferrinox.pdf";
 
 export const specialties = [
 	{

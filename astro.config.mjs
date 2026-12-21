@@ -7,7 +7,11 @@ import cloudflare from "@astrojs/cloudflare";
 // https://astro.build/config
 export default defineConfig({
 	site: "https://ferrinoxmontagem.com.br",
-	integrations: [sitemap()],
+	integrations: [
+		sitemap({
+			filter: (page) => !page.includes("/api/"),
+		}),
+	],
 	adapter: cloudflare({
 		platformProxy: {
 			enabled: true,

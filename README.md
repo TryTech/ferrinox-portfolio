@@ -6,6 +6,8 @@ Site institucional da Ferrinox (`ferrinoxmontagem.com.br`), construído em Astro
 
 - `/` — home no modelo Grande Construtora
 - `/obras` — índice técnico filtrável
+- `/downloads/portfolio-ferrinox.pdf` — portfólio técnico
+- `POST /api/orcamento` — validação do briefing B2B, sem chave secreta
 
 ## Comandos
 
