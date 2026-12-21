@@ -1,4 +1,4 @@
-# Ferrinox · Portfólio
+# Ferrinox, portfólio
 
 Site institucional da Ferrinox (`ferrinoxmontagem.com.br`), construído em Astro e preparado para Cloudflare Workers.
 

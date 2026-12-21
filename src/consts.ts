@@ -1,4 +1,4 @@
-export const SITE_TITLE = "Ferrinox · Montagem industrial no prazo da sua parada";
+export const SITE_TITLE = "Ferrinox, montagem industrial no prazo da sua parada";
 export const SITE_DESCRIPTION =
 	"Montagem industrial com equipe própria em todo o Brasil, cumprimento de prazo em janela de parada e conformidade NR-13, NR-18, NR-35 e solda TIG. Ferrinox, desde 2012, Rio Verde/GO.";
 export const SITE_URL = "https://ferrinoxmontagem.com.br";

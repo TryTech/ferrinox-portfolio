@@ -1,5 +1,7 @@
-@import "@fontsource/barlow-condensed/600.css";
-@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/manrope/800.css";
 @import "@fontsource/ibm-plex-sans/400.css";
 @import "@fontsource/ibm-plex-sans/500.css";
 @import "@fontsource/ibm-plex-sans/600.css";
@@ -20,7 +22,7 @@
 	--fx-texto-inv-2: #b9b2a8;
 	--fx-vinho-escuro: #4a1a26;
 	--fx-laranja-escuro: #d26e16;
-	--fx-font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+	--fx-font-display: "Manrope", "Helvetica Neue", Arial, sans-serif;
 	--fx-font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
 	--fx-font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
 	--fx-margin: 64px;
@@ -102,21 +104,19 @@ textarea {
 .fx-display {
 	font-family: var(--fx-font-display);
 	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0;
+	letter-spacing: -0.02em;
 	margin: 0;
 }
 
 .fx-mono,
 .fx-label {
-	font-family: var(--fx-font-mono);
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
+	font-family: var(--fx-font-body);
+	font-weight: 500;
+	letter-spacing: 0;
 }
 
 .fx-label {
-	font-size: 11px;
-	letter-spacing: 0.1em;
+	font-size: 13px;
 	color: var(--fx-norma);
 }
 
@@ -124,13 +124,12 @@ textarea {
 	display: inline-flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 28px;
+	gap: 20px;
 	min-height: var(--fx-btn-h);
-	padding: 0 24px;
-	font-family: var(--fx-font-mono);
-	font-size: 13px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	padding: 0 22px;
+	font-family: var(--fx-font-body);
+	font-size: 15px;
+	letter-spacing: 0;
 	font-weight: 500;
 	border: 1px solid transparent;
 	cursor: pointer;
@@ -167,10 +166,10 @@ textarea {
 }
 
 .fx-link {
-	font-family: var(--fx-font-mono);
-	font-size: 12px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0;
 	border-bottom: 1px solid currentColor;
 	padding-bottom: 3px;
 }
@@ -204,10 +203,10 @@ textarea {
 }
 
 .nav-desktop a {
-	font-family: var(--fx-font-mono);
-	font-size: 12px;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 15px;
+	font-weight: 500;
+	letter-spacing: 0;
 }
 
 .nav-desktop a:hover,
@@ -270,10 +269,10 @@ textarea {
 	display: block;
 	padding: 14px 0;
 	border-bottom: 1px solid var(--fx-fio);
-	font-family: var(--fx-font-mono);
-	font-size: 13px;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 16px;
+	font-weight: 500;
+	letter-spacing: 0;
 }
 
 .hero {
@@ -326,23 +325,23 @@ textarea {
 }
 
 .hero-kicker {
-	font-family: var(--fx-font-mono);
-	font-size: 12px;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0;
 	color: var(--fx-texto-inv-2);
-	margin: 0 0 20px;
+	margin: 0 0 16px;
 }
 
 .hero h1 {
-	font-size: clamp(42px, 6.8vw, 92px);
-	line-height: 0.88;
-	max-width: 14ch;
+	font-size: clamp(34px, 4.6vw, 58px);
+	line-height: 1.08;
+	max-width: 16ch;
 }
 
 .hero-lead {
-	max-width: 46ch;
-	margin: 24px 0 32px;
+	max-width: 48ch;
+	margin: 20px 0 28px;
 	font-size: 18px;
 	line-height: 1.5;
 	color: var(--fx-texto-inv);
@@ -361,10 +360,10 @@ textarea {
 	margin-top: 0;
 	padding-top: 14px;
 	border-top: 1px solid var(--fx-fio-escuro);
-	font-family: var(--fx-font-mono);
-	font-size: 11px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
 	color: var(--fx-texto-inv-2);
 }
 
@@ -386,19 +385,19 @@ textarea {
 .credential strong {
 	display: block;
 	font-family: var(--fx-font-display);
-	font-size: clamp(28px, 3vw, 44px);
-	line-height: 0.96;
+	font-size: clamp(28px, 2.8vw, 40px);
+	line-height: 1.05;
 	font-weight: 700;
-	text-transform: uppercase;
+	letter-spacing: -0.02em;
 }
 
 .credential span {
 	display: block;
 	margin-top: 8px;
-	font-family: var(--fx-font-mono);
-	font-size: 11px;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
 	color: var(--fx-norma);
 }
 
@@ -433,17 +432,17 @@ textarea {
 	gap: 16px;
 	padding-bottom: 14px;
 	border-bottom: 1px solid var(--fx-fio-forte);
-	font-family: var(--fx-font-mono);
-	font-size: 12px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
 	color: var(--fx-norma);
 }
 
 .split-copy h2,
 .section-title {
-	font-size: clamp(36px, 4.4vw, 64px);
-	line-height: 0.92;
+	font-size: clamp(28px, 3.2vw, 42px);
+	line-height: 1.12;
 	margin: 24px 0 16px;
 }
 
@@ -469,19 +468,23 @@ textarea {
 
 .spec-list .num,
 .spec-list .norm {
-	font-family: var(--fx-font-mono);
-	font-size: 12px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
 	color: var(--fx-norma);
+}
+
+.spec-list .num {
+	font-family: var(--fx-font-mono);
 }
 
 .spec-list .name {
 	font-family: var(--fx-font-display);
-	font-size: 26px;
+	font-size: 20px;
 	font-weight: 600;
-	text-transform: uppercase;
-	line-height: 1;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
 }
 
 .stamp {
@@ -502,19 +505,18 @@ textarea {
 
 .stamp small {
 	display: block;
-	font-family: var(--fx-font-mono);
-	font-size: 10px;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0;
 	color: var(--fx-norma);
 	margin-bottom: 6px;
 }
 
 .stamp strong {
-	font-family: var(--fx-font-mono);
-	font-size: 12px;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 14px;
+	letter-spacing: 0;
 	font-weight: 500;
 }
 
@@ -531,10 +533,10 @@ textarea {
 	padding-bottom: 16px;
 	border-bottom: 1px solid var(--fx-fio-forte);
 	margin-bottom: 32px;
-	font-family: var(--fx-font-mono);
-	font-size: 12px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
 }
 
 .filters {
@@ -549,10 +551,10 @@ textarea {
 	border-right: 0;
 	background: transparent;
 	padding: 12px 16px;
-	font-family: var(--fx-font-mono);
-	font-size: 11px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
 	cursor: pointer;
 }
 
@@ -578,11 +580,10 @@ textarea {
 }
 
 .works-table th {
-	font-family: var(--fx-font-mono);
-	font-size: 11px;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	font-weight: 400;
+	font-family: var(--fx-font-body);
+	font-size: 13px;
+	letter-spacing: 0;
+	font-weight: 500;
 	color: var(--fx-norma);
 	text-align: left;
 	padding: 10px 12px 10px 0;
@@ -609,9 +610,9 @@ textarea {
 .works-table .title {
 	font-family: var(--fx-font-display);
 	font-weight: 600;
-	font-size: clamp(22px, 2vw, 30px);
-	line-height: 1;
-	text-transform: uppercase;
+	font-size: clamp(18px, 1.5vw, 22px);
+	line-height: 1.2;
+	letter-spacing: -0.02em;
 }
 
 .works-table .mobile-meta {
@@ -619,10 +620,10 @@ textarea {
 }
 
 .works-table .meta {
-	font-family: var(--fx-font-mono);
-	font-size: 11px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
 	color: var(--fx-norma);
 }
 
@@ -673,10 +674,10 @@ textarea {
 	padding-top: 10px;
 	margin-top: 10px;
 	border-top: 1px solid var(--fx-fio-forte);
-	font-family: var(--fx-font-mono);
-	font-size: 11px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
 	color: var(--fx-norma);
 }
 
@@ -713,8 +714,9 @@ textarea {
 	padding: 22px 8px;
 	text-align: center;
 	font-family: var(--fx-font-display);
-	font-size: clamp(28px, 3vw, 44px);
+	font-size: clamp(26px, 2.6vw, 36px);
 	font-weight: 700;
+	letter-spacing: -0.02em;
 	border-right: 1px solid var(--fx-fio-escuro);
 }
 
@@ -747,8 +749,8 @@ textarea {
 
 .logo-cell .idx {
 	font-family: var(--fx-font-mono);
-	font-size: 11px;
-	letter-spacing: 0.1em;
+	font-size: 12px;
+	letter-spacing: 0;
 	color: var(--fx-norma);
 }
 
@@ -762,10 +764,10 @@ textarea {
 }
 
 .logo-cell .cities {
-	font-family: var(--fx-font-mono);
-	font-size: 10px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0;
 	color: var(--fx-norma);
 	line-height: 1.4;
 }
@@ -787,16 +789,17 @@ textarea {
 
 .method-step .num {
 	font-family: var(--fx-font-mono);
-	font-size: 12px;
-	letter-spacing: 0.1em;
+	font-size: 13px;
+	letter-spacing: 0;
 	color: var(--fx-vinho);
 }
 
 .method-step h3 {
 	font-family: var(--fx-font-display);
-	font-size: 28px;
-	line-height: 1;
-	text-transform: uppercase;
+	font-size: 22px;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	font-weight: 700;
 	margin: 12px 0;
 }
 
@@ -817,8 +820,8 @@ textarea {
 }
 
 .contact-copy h2 {
-	font-size: clamp(40px, 5vw, 72px);
-	line-height: 0.9;
+	font-size: clamp(30px, 3.4vw, 46px);
+	line-height: 1.1;
 	margin: 16px 0 20px;
 }
 
@@ -836,10 +839,10 @@ textarea {
 }
 
 .contact-meta dt {
-	font-family: var(--fx-font-mono);
-	font-size: 11px;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
 	color: var(--fx-norma);
 	margin-bottom: 6px;
 }
@@ -856,10 +859,10 @@ textarea {
 .quote-form label {
 	display: grid;
 	gap: 6px;
-	font-family: var(--fx-font-mono);
-	font-size: 11px;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
 	color: var(--fx-norma);
 }
 
@@ -872,7 +875,6 @@ textarea {
 	padding: 12px 14px;
 	font-family: var(--fx-font-body);
 	font-size: 16px;
-	text-transform: none;
 	letter-spacing: 0;
 	color: var(--fx-grafite);
 }
@@ -891,10 +893,10 @@ textarea {
 
 .form-status {
 	min-height: 1.4em;
-	font-family: var(--fx-font-mono);
-	font-size: 12px;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
 	color: var(--fx-vinho);
 }
 
@@ -912,8 +914,8 @@ textarea {
 }
 
 .quote-confirm h3 {
-	font-size: clamp(28px, 3vw, 40px);
-	line-height: 0.96;
+	font-size: clamp(24px, 2.4vw, 32px);
+	line-height: 1.15;
 	margin: 12px 0 8px;
 }
 
@@ -923,10 +925,10 @@ textarea {
 }
 
 .confirm-time {
-	font-family: var(--fx-font-mono);
-	font-size: 12px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
 	color: var(--fx-norma);
 }
 
@@ -966,10 +968,10 @@ textarea {
 .footer-nav a,
 .footer-legal,
 .footer-bottom {
-	font-family: var(--fx-font-mono);
-	font-size: 12px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	font-family: var(--fx-font-body);
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0;
 }
 
 .footer-legal {
@@ -990,8 +992,8 @@ textarea {
 }
 
 .page-hero h1 {
-	font-size: clamp(48px, 7vw, 96px);
-	line-height: 0.88;
+	font-size: clamp(34px, 4.8vw, 56px);
+	line-height: 1.08;
 	margin: 12px 0 16px;
 }
 
@@ -1109,13 +1111,13 @@ textarea {
 
 	.hero-kicker {
 		margin-bottom: 10px;
-		font-size: 11px;
+		font-size: 13px;
 	}
 
 	.hero h1 {
 		max-width: none;
-		font-size: clamp(34px, 10.2vw, 46px);
-		line-height: 0.9;
+		font-size: clamp(28px, 8vw, 36px);
+		line-height: 1.12;
 	}
 
 	.hero-lead {
@@ -1132,8 +1134,8 @@ textarea {
 		width: 100%;
 		min-height: 46px;
 		padding: 8px 16px;
-		font-size: 12px;
-		letter-spacing: 0.06em;
+		font-size: 14px;
+		letter-spacing: 0;
 	}
 
 	.hero-caption {
@@ -1156,12 +1158,11 @@ textarea {
 	.works-table .mobile-meta {
 		display: block;
 		margin-top: 8px;
-		font-family: var(--fx-font-mono);
-		font-size: 11px;
-		font-weight: 400;
-		letter-spacing: 0.08em;
+		font-family: var(--fx-font-body);
+		font-size: 12px;
+		font-weight: 500;
+		letter-spacing: 0;
 		line-height: 1.45;
-		text-transform: uppercase;
 		color: var(--fx-norma);
 	}
 

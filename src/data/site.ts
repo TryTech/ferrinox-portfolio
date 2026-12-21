@@ -9,7 +9,7 @@ export const credentials = [
 	{ value: "2012", label: "Fundação" },
 	{ value: "09", label: "Estados atendidos" },
 	{ value: "100+", label: "Obras e paradas/ano" },
-	{ value: "CREA / ART", label: "NR-13 · NR-35 · TIG" },
+	{ value: "CREA / ART", label: "NR-13, NR-35 e TIG" },
 ] as const;
 
 export const portfolioPdf = "/downloads/portfolio-ferrinox.pdf";
@@ -33,7 +33,7 @@ export const specialties = [
 	{
 		num: "04",
 		title: "Caldeiraria e estruturas",
-		norm: "NR-18 · NR-35",
+		norm: "NR-18 e NR-35",
 	},
 	{
 		num: "05",
