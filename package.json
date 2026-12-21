@@ -1,6 +1,6 @@
 {
 	"name": "ferrinox-portfolio",
-	"description": "Build a personal website, blog, or portfolio with Astro.",
+	"description": "Site portfólio da Ferrinox — montagem industrial para grandes plantas.",
 	"cloudflare": {
 		"label": "Astro Framework Starter",
 		"products": [
@@ -13,9 +13,10 @@
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "12.6.12",
-		"@astrojs/mdx": "4.3.13",
-		"@astrojs/rss": "4.0.14",
 		"@astrojs/sitemap": "3.6.1",
+		"@fontsource/ibm-plex-mono": "5.2.7",
+		"@fontsource/ibm-plex-sans": "5.2.8",
+		"@fontsource/manrope": "5.2.8",
 		"astro": "5.16.9",
 		"typescript": "5.9.3"
 	},

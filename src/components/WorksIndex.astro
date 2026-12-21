@@ -1,0 +1,162 @@
+---
+import { disciplines, formatDuration, works } from "../data/works";
+
+interface Props {
+	headingId?: string;
+	showTitle?: boolean;
+	sectionCode?: string;
+}
+
+const {
+	headingId = "obras",
+	showTitle = true,
+	sectionCode = "03 / Obras",
+} = Astro.props;
+const initial = works[0];
+const catalog = Object.fromEntries(
+	works.map((work) => [
+		work.id,
+		{
+			photo: work.photo,
+			alt: work.photoAlt,
+			left: work.captionLeft,
+			right: work.captionRight,
+			summary: work.summary,
+		},
+	]),
+);
+---
+
+<section class="section" id={headingId}>
+	<div class="fx-wrap">
+		<div class="section-head">
+			<span>{sectionCode}</span>
+			<span>Índice técnico de obras</span>
+			<span>08 registros verificados</span>
+		</div>
+		{showTitle && <h2 class="fx-display section-title">Obras executadas</h2>}
+		<div class="filters" role="tablist" aria-label="Filtrar por disciplina">
+			{
+				disciplines.map((item, index) => (
+					<button
+						class:list={["filter-btn", { "is-active": index === 0 }]}
+						type="button"
+						data-filter={item.id}
+						aria-pressed={index === 0 ? "true" : "false"}
+					>
+						{item.label}
+					</button>
+				))
+			}
+		</div>
+		<div class="works-layout">
+			<table class="works-table">
+				<thead>
+					<tr>
+						<th>Nº</th>
+						<th>Obra</th>
+						<th>Cliente / local</th>
+						<th>Disciplina</th>
+						<th>Prazo</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						works.map((work, index) => (
+							<tr
+								class:list={[{ "is-active": index === 0 }]}
+								data-discipline={work.discipline}
+								data-id={work.id}
+								tabindex="0"
+							>
+								<td class="num">{work.id}</td>
+								<td class="title">
+									{work.title}
+									<span class="mobile-meta">
+										{work.client}, {work.location}
+										<br />
+										{work.disciplineLabel}, {formatDuration(work.duration)}
+									</span>
+								</td>
+								<td class="meta">
+									{work.client}
+									<br />
+									{work.location}
+								</td>
+								<td class="meta">{work.disciplineLabel}</td>
+								<td class="meta">{formatDuration(work.duration)}</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+			<aside class="work-preview" aria-live="polite">
+				<div class="fx-photo">
+					<img
+						id="work-preview-image"
+						src={initial.photo}
+						alt={initial.photoAlt}
+						width="800"
+						height="1000"
+					/>
+				</div>
+				<div class="fx-caption">
+					<span id="work-preview-caption-left">{initial.captionLeft}</span>
+					<span id="work-preview-caption-right">{initial.captionRight}</span>
+				</div>
+				<p class="work-summary" id="work-preview-summary">{initial.summary}</p>
+			</aside>
+		</div>
+	</div>
+</section>
+
+<script define:vars={{ catalog }}>
+	const rows = Array.from(document.querySelectorAll(".works-table tbody tr"));
+	const filters = Array.from(document.querySelectorAll(".filter-btn"));
+	const image = document.querySelector("#work-preview-image");
+	const captionLeft = document.querySelector("#work-preview-caption-left");
+	const captionRight = document.querySelector("#work-preview-caption-right");
+	const summary = document.querySelector("#work-preview-summary");
+
+	function activate(row) {
+		rows.forEach((item) => item.classList.toggle("is-active", item === row));
+		const id = row.dataset.id;
+		const data = catalog[id];
+		if (!data || !image || !captionLeft || !captionRight || !summary) return;
+		image.src = data.photo;
+		image.alt = data.alt;
+		captionLeft.textContent = data.left;
+		captionRight.textContent = data.right;
+		summary.textContent = data.summary;
+	}
+
+	rows.forEach((row) => {
+		row.addEventListener("mouseenter", () => activate(row));
+		row.addEventListener("focus", () => activate(row));
+		row.addEventListener("click", () => activate(row));
+		row.addEventListener("keydown", (event) => {
+			if (event.key === "Enter" || event.key === " ") {
+				event.preventDefault();
+				activate(row);
+			}
+		});
+	});
+
+	filters.forEach((button) => {
+		button.addEventListener("click", () => {
+			const filter = button.dataset.filter;
+			filters.forEach((item) => {
+				const active = item === button;
+				item.classList.toggle("is-active", active);
+				item.setAttribute("aria-pressed", String(active));
+			});
+			let firstVisible;
+			rows.forEach((row) => {
+				const show = filter === "todas" || row.dataset.discipline === filter;
+				row.classList.toggle("is-hidden", !show);
+				if (show && !firstVisible) firstVisible = row;
+			});
+			if (firstVisible) activate(firstVisible);
+		});
+	});
+</script>
